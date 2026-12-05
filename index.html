@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="EcoTech - Monitor avanzado del clima e índice de calidad del aire (AQI) en tiempo real con arquitectura SPA interactiva.">
+    <meta name="author" content="Edwin García">
+
+    <title>EcoTech Dashboard | Monitor Ambiental & Clima</title>
+
+    <link rel="icon" type="image/png" href="/assets/icons/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <header class="dash-header">
+        <picture class="header-logo">
+            <span class="logo-text">EcoTech<span class="logo-text--highlight">Dashboard</span></span>
+        </picture>
+
+        <nav class="header-meta" aria-label="Controles globales y estado de la estación">
+            <form class="header-search" role="search">
+                <input id="station-search" type="search" class="search-input"
+                    placeholder="Buscar zona o estación..." aria-label="Buscar estación o zona de monitoreo">
+            </form>
+
+            <section class="system-status-summary" role="status" aria-live="polite" aria-label="Estado de la red de sensores">
+                <span class="status-indicator status-indicator--online" aria-hidden="true"></span>
+                <span class="status-text">RED <span class="status-text-full">ACTIVA</span></span>
+            </section>
+
+            <section class="user-profile" aria-label="Información del desarrollador">
+                <img src="/assets/brand/avatar.jpeg" alt="Avatar Many - Edwin García" class="user-avatar">
+                <span class="user-name">Edwin García</span>
+            </section>
+        </nav>
+    </header>
+
+    <main class="dash-container">
+
+        <aside class="dash-sidebar" aria-label="Panel lateral de navegación">
+            <button id="sidebar-toggle" type="button" class="sidebar-toggle-btn"
+                aria-label="Alternar barra lateral" aria-expanded="true">❮</button>
+
+            <nav class="sidebar-nav" aria-label="Navegación del monitor ambiental">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#overview" class="nav-link nav-link--active" data-view="overview" aria-current="page">
+                            <span class="nav-icon" aria-hidden="true">📊</span>
+                            <span class="nav-text">Vista General</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#air-quality" class="nav-link" data-view="air-quality">
+                            <span class="nav-icon" aria-hidden="true">🍃</span>
+                            <span class="nav-text">Calidad del Aire</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#forecast" class="nav-link" data-view="forecast">
+                            <span class="nav-icon" aria-hidden="true">🔮</span>
+                            <span class="nav-text">Pronóstico Extendido</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#stations" class="nav-link" data-view="stations">
+                            <span class="nav-icon" aria-hidden="true">🗺️</span>
+                            <span class="nav-text">Estaciones Locales</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#alerts" class="nav-link" data-view="alerts">
+                            <span class="nav-icon" aria-hidden="true">🚨</span>
+                            <span class="nav-text">Alertas Ambientales</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <section id="dynamic-content" class="dash-main-content" aria-live="polite"
+            aria-label="Contenido dinámico del monitor">
+
+            <header class="content-header">
+                <h1 class="content-title">Vista General</h1>
+                <p class="content-subtitle">Estación Central de Monitoreo — Resumen Climático y del Aire.</p>
+            </header>
+
+            <section class="content-grid" aria-label="Métricas ambientales clave">
+
+                <article class="content-card content-card--featured aqi-card-good">
+                    <header class="card-inner-header">
+                        <h2 class="card-title">Calidad del Aire Actual</h2>
+                        <span class="system-code">ID: ICA-CENTRAL</span>
+                    </header>
+
+                    <section class="metric-display">
+                        <header class="storage-info">
+                            <span id="aqi-number" class="metric-number">34</span>
+                            <span id="aqi-status" class="storage-status status-healthy">ÓPTIMO</span>
+                        </header>
+
+                        <progress id="aqi-bar" class="storage-bar" value="34" max="500"
+                            aria-label="Índice de calidad del aire 34 de 500"></progress>
+                    </section>
+
+                    <footer class="storage-footer">
+                        <span class="storage-data">Partículas PM2.5 dominantes</span>
+                        <span class="storage-text-info">Sin riesgos para la salud ambiental</span>
+                    </footer>
+                </article>
+
+                <article class="content-card">
+                    <header class="card-inner-header">
+                        <h2 class="card-title-secondary">Temperatura</h2>
+                        <span class="system-code">SHT31-D Sensor</span>
+                    </header>
+
+                    <section class="metric-display">
+                        <header class="storage-info">
+                            <span id="temp-number" class="metric-number">24°C</span>
+                            <span class="storage-status status-healthy">Estable</span>
+                        </header>
+                    </section>
+
+                    <footer class="storage-footer">
+                        <span id="feels-number" class="storage-data">Sensación térmica: 25°C</span>
+                        <span id="humidity-number" class="storage-text-info">💧 62% Humedad Relativa</span>
+                    </footer>
+                </article>
+
+                <article class="content-card">
+                    <header class="card-inner-header">
+                        <h2 class="card-title-secondary">Velocidad del Viento</h2>
+                        <span class="system-code">Anemómetro Digital</span>
+                    </header>
+
+                    <section class="metric-display">
+                        <header class="storage-info">
+                            <span id="wind-number" class="metric-number">12 <code class="system-code">km/h</code></span>
+                            <span class="storage-status status-healthy">NNE</span>
+                        </header>
+                    </section>
+
+                    <footer class="storage-footer">
+                        <span class="storage-data">Rachas máximas: 18 km/h</span>
+                        <span class="storage-text-info">🧭 Barómetro: 1012 hPa</span>
+                    </footer>
+                </article>
+
+            </section>
+        </section>
+
+    </main>
+
+    <footer class="dash-footer">
+        <section class="footer-status-bar" aria-label="Metadatos operativos del monitor">
+            <p class="footer-meta-item">
+                <span>Última sincronización de red:</span>
+                <time id="last-sync-time" datetime="2026-07-02T20:30" class="system-code">02 Jul 2026 - 20:30:12 (Local-Popayán)</time>
+            </p>
+            <p class="footer-meta-item">
+                <span>Protocolo de transmisión:</span>
+                <code class="system-code">MQTT via WebSockets (TLS)</code>
+            </p>
+            <p class="footer-meta-item">
+                <span>Sensores activos:</span>
+                <span id="active-nodes-count" class="system-code">14 / 14 Nodos</span>
+            </p>
+        </section>
+        <section class="footer-credits" aria-label="Créditos del desarrollo">
+            <p class="footer-copyright">© 2026 EcoTech Dashboard</p>
+            <section class="footer-author-row" aria-label="Autor y marca">
+                <span class="footer-author-text">Desarrollado por <strong>Edwin García</strong></span>
+                <aside class="brand-aside">
+                    <span class="brand-wrapper">
+                        <img class="logo-brand" src="/assets/brand/logo.png" alt="Marca Edwin García - Many">
+                    </span>
+                </aside>
+            </section>
+        </section>
+    </footer>
+
+    <script type="module" src="/js/main.js"></script>
+</body>
+
+</html>
